@@ -1,0 +1,41 @@
+Table teams {
+  team_id integer [pk, increment]
+  team_name varchar [not null]
+  team_tag varchar [not null, unique]
+  region varchar
+}
+Table games {
+  game_id integer [pk, increment]
+  game_name varchar [not null, unique]
+  genre varchar
+  platform varchar
+}
+Table players {
+  player_id integer [pk, increment]
+  player_name varchar [not null]
+  game_id integer [not null, ref: > games.game_id]
+  team_id integer [ref: > teams.team_id]
+  role varchar
+  join_date date
+}
+Table tournaments {
+  tournament_id integer [pk, increment]
+  tournament_name varchar [not null]
+  game_id integer [not null, ref: > games.game_id]
+  start_date date [not null]
+  end_date date
+  location varchar
+  status varchar [not null]
+}
+Table match_results {
+  result_id integer [pk, increment]
+  tournament_id integer [not null, ref: > tournaments.tournament_id]
+  team_id integer [not null, ref: > teams.team_id]
+  rank integer
+  points integer [not null]
+  wins integer [not null]
+  losses integer [not null]
+  indexes {
+    (tournament_id, team_id) [unique]
+  }
+}

@@ -1,0 +1,46 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS teams (
+ team_id INTEGER PRIMARY KEY AUTOINCREMENT,
+ team_name TEXT NOT NULL,
+ team_tag TEXT NOT NULL UNIQUE,
+ region TEXT
+);
+CREATE TABLE IF NOT EXISTS games (
+ game_id INTEGER PRIMARY KEY AUTOINCREMENT,
+ game_name TEXT NOT NULL UNIQUE,
+ genre TEXT,
+ platform TEXT
+);
+CREATE TABLE IF NOT EXISTS players (
+ player_id INTEGER PRIMARY KEY AUTOINCREMENT,
+ player_name TEXT NOT NULL,
+ game_id INTEGER NOT NULL,
+ team_id INTEGER,
+ role TEXT,
+ join_date TEXT,
+ FOREIGN KEY(game_id) REFERENCES games(game_id) ON UPDATE CASCADE ON DELETE RESTRICT,
+ FOREIGN KEY(team_id) REFERENCES teams(team_id) ON UPDATE CASCADE ON DELETE SET NULL
+);
+CREATE TABLE IF NOT EXISTS tournaments (
+ tournament_id INTEGER PRIMARY KEY AUTOINCREMENT,
+ tournament_name TEXT NOT NULL,
+ game_id INTEGER NOT NULL,
+ start_date TEXT NOT NULL,
+ end_date TEXT,
+ location TEXT,
+ status TEXT NOT NULL DEFAULT 'Upcoming'
+ CHECK(status IN ('Upcoming','Ongoing','Completed')),
+ FOREIGN KEY(game_id) REFERENCES games(game_id) ON UPDATE CASCADE ON DELETE RESTRICT
+);
+CREATE TABLE IF NOT EXISTS match_results (
+ result_id INTEGER PRIMARY KEY AUTOINCREMENT,
+ tournament_id INTEGER NOT NULL,
+ team_id INTEGER NOT NULL,
+ rank INTEGER,
+ points INTEGER NOT NULL DEFAULT 0 CHECK(points >= 0),
+ wins INTEGER NOT NULL DEFAULT 0 CHECK(wins >= 0),
+ losses INTEGER NOT NULL DEFAULT 0 CHECK(losses >= 0),
+ UNIQUE(tournament_id,team_id),
+ FOREIGN KEY(tournament_id) REFERENCES tournaments(tournament_id) ON UPDATE CASCADE ON DELETE RESTRICT,
+ FOREIGN KEY(team_id) REFERENCES teams(team_id) ON UPDATE CASCADE ON DELETE RESTRICT
+);
