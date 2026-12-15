@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block heading %}Overview{% endblock %}
+{% block content %}
+<div class="grid">
+<div class="stat"><div class="stat-top">Registered Teams <span class="stat-icon">♜</span></div><div class="stat-num">{{ stats.teams }}</div><div class="stat-note">ทีมที่อยู่ในระบบ</div></div>
+<div class="stat"><div class="stat-top">Active Players <span class="stat-icon">♟</span></div><div class="stat-num">{{ stats.players }}</div><div class="stat-note">ผู้เล่นทั้งหมด</div></div>
+<div class="stat"><div class="stat-top">Games <span class="stat-icon">◈</span></div><div class="stat-num">{{ stats.games }}</div><div class="stat-note">เกมที่จัดการ</div></div>
+<div class="stat"><div class="stat-top">Tournaments <span class="stat-icon">🏆</span></div><div class="stat-num">{{ stats.tournaments }}</div><div class="stat-note">รายการแข่งขัน</div></div>
+</div>
+<div class="columns"><section><div class="section-head"><h2>Recent tournaments</h2><a class="btn sm" href="{{ url_for('tournaments') }}">Manage tournaments</a></div>
+<div class="tablebox"><table><thead><tr><th>Tournament</th><th>Game</th><th>Date</th><th>Status</th></tr></thead><tbody>{% for t in upcoming %}<tr><td><strong>{{ t.tournament_name }}</strong></td><td>{{ t.game_name }}</td><td>{{ t.start_date }}</td><td><span class="badge {{ t.status }}">{{ t.status }}</span></td></tr>{% else %}<tr><td colspan="4" class="empty">ยังไม่มีรายการแข่งขัน</td></tr>{% endfor %}</tbody></table></div></section>
+<section><div class="section-head"><h2>Team leaderboard</h2></div><div class="panel">{% for x in leaderboard %}<div class="leader-row"><div><strong>{{ loop.index }}. {{ x.team_name }}</strong><div class="muted" style="font-size:10px">{{ x.total_wins or 0 }} wins</div></div><div class="leader-points">{{ x.total_points or 0 }} pts</div></div>{% else %}<div class="empty">ไม่มีข้อมูลผลการแข่งขัน</div>{% endfor %}</div></section></div>
+{% endblock %}

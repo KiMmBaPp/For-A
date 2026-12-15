@@ -1,1 +1,13 @@
-
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{% block title %}E-Sports Manager{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><div class="app"><aside class="sidebar"><div class="brand">ARENA<b>•</b>MANAGER</div><div class="nav-label">MANAGEMENT</div><nav class="nav">
+<a class="{{ 'active' if request.endpoint=='dashboard' else '' }}" href="{{ url_for('dashboard') }}"><span class="ico">▦</span> Dashboard</a>
+<a class="{{ 'active' if request.endpoint=='teams' else '' }}" href="{{ url_for('teams') }}"><span class="ico">♜</span> Teams</a>
+<a class="{{ 'active' if request.endpoint=='players' else '' }}" href="{{ url_for('players') }}"><span class="ico">♟</span> Players</a>
+<a class="{{ 'active' if request.endpoint=='games' else '' }}" href="{{ url_for('games') }}"><span class="ico">◈</span> Games</a>
+<a class="{{ 'active' if request.endpoint=='tournaments' else '' }}" href="{{ url_for('tournaments') }}"><span class="ico">🏆</span> Tournaments</a>
+<a class="{{ 'active' if request.endpoint=='results' else '' }}" href="{{ url_for('results') }}"><span class="ico">≋</span> Match Results</a>
+<a class="{{ 'active' if request.endpoint=='reports' else '' }}" href="{{ url_for('reports') }}"><span class="ico">▥</span> Reports</a>
+</nav><div class="side-foot">IT234 · MINI PROJECT<br>ESPORTS MANAGEMENT</div></aside>
+<main class="main"><div class="top"><div><div class="crumb">ESPORTS / MANAGEMENT</div><h1 class="title">{% block heading %}Dashboard{% endblock %}</h1></div><div class="profile"><div class="avatar">A</div><div><strong>Admin</strong><div class="muted" style="font-size:10px">Team manager</div></div></div></div>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for cat,msg in messages %}<div class="flash {{ 'error' if cat=='error' else '' }}">{{ msg }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}<div class="footer">ARENA MANAGER · IT234 DATABASE PROJECT</div></main></div></body></html>
